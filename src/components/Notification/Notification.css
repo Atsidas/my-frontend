@@ -1,0 +1,82 @@
+/* ============================================================
+   Notification.css - Στυλ για τις Ειδοποιήσεις
+   ============================================================ */
+
+.notification {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+
+  /* position: fixed + z-index: 1100 ώστε το toast να εμφανίζεται ΠΑΝΤΑ
+     ορατό, ακόμα και όταν το EditModal (z-index: 1000) είναι ανοιχτό.
+     Το transform: translateX(-50%) σε συνδυασμό με left: 50%
+     κεντράρει οριζόντια το toast στην οθόνη. */
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1100;
+  min-width: 300px;
+  max-width: 500px;
+  box-shadow: var(--shadow-lg);
+  animation: slideInDown 0.25s ease;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    /* Πρέπει να διατηρούμε το translateX(-50%) στο animation
+       γιατί το position:fixed + left:50% το χρειάζεται για κεντράρισμα */
+    transform: translateX(-50%) translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Τύπος: Επιτυχία */
+.notification-success {
+  background: var(--color-success-dim);
+  border-color: rgba(52, 211, 153, 0.3);
+  color: var(--color-success);
+}
+
+/* Τύπος: Σφάλμα */
+.notification-error {
+  background: var(--color-error-dim);
+  border-color: rgba(248, 113, 113, 0.3);
+  color: var(--color-error);
+}
+
+/* Εικονίδιο */
+.notification-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.notification-success .notification-icon {
+  background: var(--color-success);
+  color: #0a1a14;
+}
+
+.notification-error .notification-icon {
+  background: var(--color-error);
+  color: #1a0a0a;
+}
+
+.notification-message {
+  flex: 1;
+}

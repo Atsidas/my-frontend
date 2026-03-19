@@ -1,0 +1,157 @@
+/* ============================================================
+   UserRow.css - Στυλ για τη Γραμμή Χρήστη
+   ============================================================ */
+
+/* Γραμμή χρήστη */
+.user-row {
+  border-bottom: 1px solid var(--color-border);
+  transition: background var(--transition);
+}
+
+.user-row:last-child {
+  border-bottom: none;
+}
+
+.user-row:hover {
+  background: var(--color-surface-2);
+}
+
+/* Κατάσταση διαγραφής - fade out */
+.user-row.deleting {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Κοινά στυλ κελιών */
+.user-row td {
+  padding: 14px 16px;
+  vertical-align: middle;
+}
+
+/* ============================================================
+   Στυλ ανά στήλη
+   ============================================================ */
+
+/* Στήλη ID */
+.cell-id {
+}
+
+.user-id {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  background: var(--color-surface-2);
+  padding: 3px 7px;
+  border-radius: 4px;
+  cursor: help; /* Δείχνει ότι υπάρχει tooltip */
+}
+
+/* Στήλη Ονόματος */
+.user-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Avatar κύκλος με αρχικό γράμμα */
+.user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  /* Χρησιμοποιούμε το CSS custom property --avatar-hue που ορίζεται inline */
+  background: hsl(var(--avatar-hue, 220), 60%, 25%);
+  color: hsl(var(--avatar-hue, 220), 80%, 75%);
+  border: 1px solid hsl(var(--avatar-hue, 220), 60%, 30%);
+}
+
+.user-name {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+/* Στήλη Ηλικίας */
+.cell-age {
+}
+
+.user-age {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+/* Στήλη Email */
+.cell-email {
+}
+
+.user-email {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: color var(--transition);
+}
+
+.user-email:hover {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+}
+
+/* Στήλη Ενεργειών */
+.cell-actions {
+  text-align: right;
+}
+
+/* Κουμπιά ενεργειών */
+.action-btn {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all var(--transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 6px;
+}
+
+.action-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Hover για επεξεργασία */
+.edit-btn:hover:not(:disabled) {
+  background: var(--color-accent-dim);
+  border-color: var(--color-accent);
+  transform: scale(1.05);
+}
+
+/* Hover για διαγραφή */
+.delete-btn:hover:not(:disabled) {
+  background: var(--color-error-dim);
+  border-color: var(--color-error);
+  transform: scale(1.05);
+}
+
+/* Animation περιστροφής για το loading icon της διαγραφής */
+.delete-btn:disabled {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

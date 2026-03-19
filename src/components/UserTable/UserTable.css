@@ -1,0 +1,176 @@
+/* ============================================================
+   UserTable.css - Στυλ για τον Πίνακα Χρηστών
+   ============================================================ */
+
+.table-section {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* Header του πίνακα (τίτλος + badge) */
+.table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* Badge με αριθμό χρηστών */
+.table-count {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--color-accent-dim);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+}
+
+/* Wrapper για horizontal scroll σε μικρές οθόνες */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+/* Ο πίνακας */
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+/* Επικεφαλίδες */
+.users-table thead tr {
+  background: var(--color-surface-2);
+}
+
+.users-table th {
+  padding: 11px 16px;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Πλάτη στηλών */
+.th-id {
+  width: 60px;
+}
+.th-age {
+  width: 90px;
+}
+.th-actions {
+  width: 130px;
+  text-align: right;
+}
+
+/* ============================================================
+   Skeleton Loading Styles
+   ============================================================ */
+.skeleton-row td {
+  padding: 16px;
+}
+
+/* Το animation της "ανάπνοης" του skeleton */
+.skeleton {
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-2) 25%,
+    var(--color-border) 50%,
+    var(--color-surface-2) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Διαφορετικά πλάτη για φυσική εμφάνιση */
+.skeleton-xs {
+  width: 40px;
+}
+.skeleton-sm {
+  width: 55px;
+}
+.skeleton-md {
+  width: 120px;
+}
+.skeleton-lg {
+  width: 160px;
+}
+.skeleton-badge {
+  width: 40px;
+  height: 22px;
+  border-radius: 20px;
+  display: inline-block;
+}
+.skeleton-actions {
+  width: 90px;
+  margin-left: auto;
+}
+
+/* ============================================================
+   Empty State
+   ============================================================ */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
+.empty-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: 8px;
+}
+
+.empty-subtitle {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  max-width: 320px;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .table-header {
+    padding: 14px 16px;
+  }
+
+  .users-table th,
+  .users-table td {
+    padding: 12px 10px;
+  }
+}
